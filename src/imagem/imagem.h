@@ -19,10 +19,10 @@ class Imagem {
         Imagem();
         Imagem(int largura, int altura);
         ~Imagem();
-        Pixel obterPixel(int x, int y);
         int obterLargura();
         int obterAltura();
-        void definePixel(int x, int y, Pixel pixel);
+        Pixel obterPixel(int linha, int coluna);
+        void definePixel(int linha, int coluna, Pixel pixel);
         bool lerPPM(const std::string nomeArquivo);
         bool salvarPPM(const std::string nomeArquivo);
 };

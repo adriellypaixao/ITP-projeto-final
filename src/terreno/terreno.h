@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
-#include "imagem.h"
-#include "paleta.h"
+#include "../imagem/imagem.h"
+#include "../paleta/paleta.h"
 class Terreno {
     private:
         int** matriz;

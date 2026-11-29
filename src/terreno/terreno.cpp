@@ -1,9 +1,10 @@
 #include "terreno.h"
-#include "imagem.h"
-#include "paleta.h"
+#include "../imagem/imagem.h"
+#include "../paleta/paleta.h"
 #include <fstream>
 #include <cmath>
 #include <cstdlib>
+#include <iostream>
 
 void Terreno::alocar(int n){
     this->linhas = (pow(2, n) + 1);
@@ -62,11 +63,11 @@ void Terreno::diamond(int distancia, float rugosidade) {
     }
 }
  
-int Terreno::retornaMediaSquare(int i, int j, int distancia, float rugosidade) {
-    int p1 = ((i - distancia) >= 0) ? matriz[i-distancia][j] : 0; // ponto de cima 
-    int p2 = ((j - distancia) >= 0) ? matriz[i][j - distancia] : 0; // ponto da esquerda
-    int p3 = ((j + distancia) < colunas) ? matriz[i][j + distancia] : 0; // ponto da direita
-    int p4 = ((i + distancia) < linhas) ? matriz[i+distancia][j] : 0; // ponto de baixo 
+int Terreno::retornaMediaSquare(int i, int j, int metade, float rugosidade) {
+    int p1 = ((i - metade) >= 0) ? matriz[i - metade][j] : 0; // ponto de cima 
+    int p2 = ((j - metade) >= 0) ? matriz[i][j - metade] : 0; // ponto da esquerda
+    int p3 = ((j + metade) < colunas) ? matriz[i][j + metade] : 0; // ponto da direita
+    int p4 = ((i + metade) < linhas) ? matriz[i + metade][j] : 0; // ponto de baixo 
     
     int qtd_pontos = 4;
     
@@ -82,18 +83,18 @@ int Terreno::retornaMediaSquare(int i, int j, int distancia, float rugosidade) {
 }
 
 void Terreno::square(int distancia, float rugosidade) {
-    distancia /= 2;
+    int metade = distancia/2;
     
     bool comecaDeslocado = true;
-    for (int i = 0; i < linhas; i += distancia) {
+    for (int i = 0; i < linhas; i += metade) {
         if (comecaDeslocado) {
-            for (int j = distancia; j < colunas; j+=(distancia*2)) {
-                matriz[i][j] = retornaMediaSquare(i, j, distancia, rugosidade);
+            for (int j = metade; j < colunas; j+=distancia) {
+                matriz[i][j] = retornaMediaSquare(i, j, metade, rugosidade);
             }
         }
         else { // começar a preencher pela coluna 0
-            for (int j = 0; j < colunas; j+=(distancia*2)) {
-                matriz[i][j] = retornaMediaSquare(i, j, distancia, rugosidade);
+            for (int j = 0; j < colunas; j+=distancia) {
+                matriz[i][j] = retornaMediaSquare(i, j, metade, rugosidade);
             }
         }
         comecaDeslocado = (comecaDeslocado == true) ? false : true; // inverter valores: se tá true, troca pra false e vice-versa
@@ -164,7 +165,11 @@ bool Terreno::gerarTerreno(int n, float rugosidade) {
     //randomizarCantos();
     for (int distancia = pow(2, n); distancia > 1; distancia /= 2, rugosidade /= 2.0) {
         diamondSquare(distancia, rugosidade);
-    }  
+    }
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) std::cout << matriz[i][j] << " ";
+        std::cout << "\n";
+    }
     return true;
 }
 
@@ -228,16 +233,20 @@ Imagem Terreno::gerarImagem(const Paleta& paleta, bool sombra) const {
     int max = maximoValor();
     int min = minimoValor();
     int quantidade = paleta.obterQuantidade();
+    std::cout << "QUANTIDADE: " << quantidade << "\n";
     float range = (float)(max - min) / quantidade;
     if(range == 0) range = 1;
     for (int i = 0; i < linhas; i++) {
         for (int j = 0; j < colunas; j++) {
             int altitude = matriz[i][j];
+            //std::cout << "altitude = " << altitude << "\n";
             int indexCor = (altitude - min) / range;
             if (indexCor >= quantidade) {
                 indexCor = quantidade - 1;
             }
+            //if (j==0) std::cout << "indexCor = " << indexCor << "\n";
             Cor cor = paleta.obterCor(indexCor);
+            //if (j==0) std::cout << (int)cor.r << " " << (int)cor.g << " " << (int)cor.b << "\n";
             Pixel pixel{cor.r, cor.g, cor.b};
             imagem.definePixel(j, i, pixel);
         }
@@ -254,11 +263,11 @@ void Terreno::sombrear(Imagem& imagem) const {
             int altitudeAtual = matriz[i][j];
             int altitudeVizinho = matriz[i-1][j-1];
             if (altitudeAtual < altitudeVizinho) {
-                Pixel pixel = imagem.obterPixel(j, i);
+                Pixel pixel = imagem.obterPixel(i, j);
                 pixel.r *= 0.7;
                 pixel.g *= 0.7;
                 pixel.b *= 0.7;
-                imagem.definePixel(j, i, pixel);
+                imagem.definePixel(i, j, pixel);
             }
         }
     }

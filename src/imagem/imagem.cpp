@@ -113,9 +113,9 @@ bool Imagem::salvarPPM(const std::string nomeArquivo) {
     // percorrer imagem
     for (int i = 0; i < altura; i++) {
         for (int j = 0; j < largura; j++) {
-            int r = pixels[i][j].r;
-            int g = pixels[i][j].g;
-            int b = pixels[i][j].b;
+            int r = (int)pixels[i][j].r;
+            int g = (int)pixels[i][j].g;
+            int b = (int)pixels[i][j].b;
 
             arquivo << r << " " << g << " " << b << " ";
         }
