@@ -4,6 +4,9 @@
 #include "../doctest.h"
 #include "terreno.h"  // veja que esse arquivo não existe ainda, você precisará criá-lo para definir a classe Terreno.
 
+// caminhos.h
+const std::string DIR_MAPAS   = "dados/mapas/";
+
 TEST_CASE("Testa a criação de um terreno de uma única célula") {
   Terreno terreno(0); // 2^0 + 1 = 2
   CHECK(terreno.obterQtdLinhas() == 2);
@@ -33,9 +36,9 @@ TEST_CASE("Testa salvar matriz 5x5 em arquivo") {
   Terreno terreno(2);
   CHECK(terreno.gerarTerreno(2, 0.5) == true);
 
-  CHECK(terreno.salvarTerreno("terreno.txt") == true);
+  CHECK(terreno.salvarTerreno(DIR_MAPAS + "terreno.txt") == true);
 
-  std::ifstream arquivo("terreno.txt");
+  std::ifstream arquivo(DIR_MAPAS + "terreno.txt");
 
   int linhas, colunas, altitude;
   arquivo >> linhas >> colunas;
@@ -51,9 +54,9 @@ TEST_CASE("Testa salvar matriz 5x5 em arquivo") {
 TEST_CASE("Testa ler terreno 3x3 em arquivo") {
   //IMPLEMENTAR
   Terreno terreno(1);
-  CHECK(terreno.lerTerreno("terreno_3_por_3.txt") == true);
+  CHECK(terreno.lerTerreno(DIR_MAPAS + "terreno_3_por_3.txt", 1) == true);
 
-  std::ifstream arquivo("terreno_3_por_3.txt");
+  std::ifstream arquivo(DIR_MAPAS + "terreno_3_por_3.txt");
 
   int linhas, colunas, altitude;
   arquivo >> linhas >> colunas;

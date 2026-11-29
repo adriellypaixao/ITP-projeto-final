@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
+#include <string>
 #include "../paleta/paleta.h"
 #include "../imagem/imagem.h"
 #include "../terreno/terreno.h"
@@ -13,10 +14,24 @@
 int main() {
     // inicializa o gerador de números aleatórios uma única vez no programa.
     std::srand(time(nullptr));
-    Paleta paleta("cores.hex");
+    std::string nomePaleta, nomeImagem;
+    int n;
+
+    std::cout << "Digite o nome do arquivo contendo a paleta de cores: ";
+    std::cin >> nomePaleta;
+    std::cout << "Digite n: ";
+    std::cin >> n;
+    std::cout << "Digite o nome do arquivo que quer salvar a imagem PPM: ";
+    std::cin >> nomeImagem;
+
+    // caminhos
+    const std::string DIR_PALETAS = "dados/paletas/" + nomePaleta;
+    const std::string DIR_SAIDA   = "saida/" + nomeImagem;
+
+    Paleta paleta(DIR_PALETAS);
     Terreno terreno;
-    terreno.gerarTerreno(10, 0.5);
-    terreno.gerarImagem(paleta, true).salvarPPM("terreno.ppm");
+    terreno.gerarTerreno(n, 0.5);
+    terreno.gerarImagem(paleta, true).salvarPPM(DIR_SAIDA);
 
     return 0;
 }

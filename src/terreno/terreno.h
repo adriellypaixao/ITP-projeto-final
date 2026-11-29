@@ -12,7 +12,6 @@ class Terreno {
         void liberar();
         void randomizarCantos();
         float randomizarRugosidade(float rugosidade);
-        void diamondSquare(int distancia, float rugosidade);
         float retornaMediaDiamond(int i, int j, int distancia, float rugosidade);
         void diamond(int distancia, float rugosidade);
         float retornaMediaSquare(int i, int j, int distancia, float rugosidade);
@@ -25,13 +24,13 @@ class Terreno {
         Terreno();
         Terreno(int n);
         ~Terreno();
-        bool gerarTerreno(int n, float rugosidade);
         float obterAltitude(int linha, int coluna) const;
         int obterQtdColunas() const;
         int obterQtdLinhas() const; 
         void definirAltitude(int linha, int coluna, float altitude);
+        bool gerarTerreno(int n, float rugosidade);
         bool salvarTerreno(const std::string& nomeArquivo) const;
-        bool lerTerreno(const std::string& nomeArquivo);
+        bool lerTerreno(const std::string& nomeArquivo, int n);
         Imagem gerarImagem(const Paleta& paleta, bool sombra) const;
 
 };

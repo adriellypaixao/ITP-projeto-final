@@ -2,6 +2,8 @@
 #include "../doctest.h"
 #include "paleta.h"
 
+const std::string DIR_PALETAS = "dados/paletas/";
+
 TEST_CASE("Testa a criação de uma paleta padrão (sem nenhuma cor)") {
     Paleta paleta;
 
@@ -35,9 +37,8 @@ TEST_CASE("Testa a obtenção de uma cor com índice inválido") {
 }
 
 TEST_CASE("Testa a criação de uma paleta a partir de um arquivo válido") {
-    // o arquivo "cores.hex" foi fornecido junto com o projeto.
-    // verifique se ele se encontra na mesma pasta que o executável do teste.
-    Paleta paleta("cores.hex");
+    // o arquivo "cores.hex" se encontra em dados/paletas/
+    Paleta paleta(DIR_PALETAS + "cores.hex");
 
     // verifica se as cores foram carregadas corretamente
     CHECK(paleta.obterQuantidade() == 30);
