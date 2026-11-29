@@ -2,21 +2,19 @@
 
 Projeto final da disciplina de Introdução às Técnicas de Programação (ITP) do B.T.I - UFRN, desenvolvido em C++ por **[Adrielly Paixão](https://github.com/adriellypaixao)** e **[Carlos V. Gomes](https://github.com/CarViis)** no semestre 2026.2.
 
-<p style="text-align: justify;">
-    Este projeto gera terrenos de forma procedural e os transforma em imagens. A partir de um mapa de altitudes (ou de cantos definidos aleatoriamente), o programa preenche o terreno com o algoritmo diamond-square (deslocamento do ponto médio), que calcula as altitudes intermediárias com um pequeno fator de aleatoriedade. Em seguida, cada altitude é associada a uma cor de uma paleta em formato .hex, e o resultado é salvo como uma imagem PPM. Opcionalmente, a imagem pode ser gerada com sombreamento, que realça o relevo do terreno.
-</p>
+Este projeto gera terrenos de forma procedural e os transforma em imagens. A partir de um mapa de altitudes (ou de cantos definidos aleatoriamente), o programa preenche o terreno com o algoritmo diamond-square (deslocamento do ponto médio), que calcula as altitudes intermediárias com um pequeno fator de aleatoriedade. Em seguida, cada altitude é associada a uma cor de uma paleta em formato .hex, e o resultado é salvo como uma imagem PPM. Opcionalmente, a imagem pode ser gerada com sombreamento, que realça o relevo do terreno.
 
 ## Estrutura de diretórios
 ```
 ITP-projeto-final/
-├── build/        Arquivos compilados (executáveis)
+├── build/        //Arquivos compilados (executáveis)
 ├── dados/
-│   ├── mapas/    Mapas de altitude de entrada (.txt)
-│   └── paletas/  Paletas de cores (.hex)
-├── descricao/    Enunciado do projeto (etapas em .md) e imagens explicativas
-├── saida/        Imagens geradas pelo programa (.ppm)
+│   ├── mapas/    //Mapas de altitude de entrada (.txt)
+│   └── paletas/  //Paletas de cores (.hex)
+├── descricao/    //Enunciado do projeto (etapas em .md) e imagens explicativas
+├── saida/        //Imagens geradas pelo programa (.ppm)
 ├── src/
-│   ├── imagem/   Código de representação e gravação de imagens (PPM)
+│   ├── imagem/   //Código de representação e gravação de imagens (PPM)
 │   ├── mapa/     Programa principal (main.cpp) e testes do mapa
 │   ├── paleta/   Classe Paleta: leitura e consulta das cores
 │   ├── terreno/  Classe Terreno: leitura do mapa, geração e imagem

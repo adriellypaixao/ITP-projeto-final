@@ -16,6 +16,7 @@ int main() {
     std::srand(time(nullptr));
     std::string nomePaleta, nomeImagem;
     int n;
+    char relevo;
 
     std::cout << "Digite o nome do arquivo contendo a paleta de cores: ";
     std::cin >> nomePaleta;
@@ -23,6 +24,10 @@ int main() {
     std::cin >> n;
     std::cout << "Digite o nome do arquivo que quer salvar a imagem PPM: ";
     std::cin >> nomeImagem;
+    std::cout << "Quer a imagem com relevo? Digite 'S' para sim e 'N' para não: ";
+    std::cin >> relevo;
+
+    bool temSombra = (relevo=='s' || relevo=='S') ? true : false;
 
     // caminhos
     const std::string DIR_PALETAS = "dados/paletas/" + nomePaleta;
@@ -31,7 +36,7 @@ int main() {
     Paleta paleta(DIR_PALETAS);
     Terreno terreno;
     terreno.gerarTerreno(n, 0.5);
-    terreno.gerarImagem(paleta, true).salvarPPM(DIR_SAIDA);
+    terreno.gerarImagem(paleta, temSombra).salvarPPM(DIR_SAIDA);
 
     return 0;
 }
