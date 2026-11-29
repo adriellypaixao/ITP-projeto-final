@@ -1,4 +1,3 @@
-build/
-saida/
-teste
+build/*
+saida/*
 src/paleta/paleta
