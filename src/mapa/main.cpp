@@ -30,13 +30,13 @@ int main() {
     bool temSombra = (relevo=='s' || relevo=='S') ? true : false;
 
     // caminhos
-    const std::string DIR_PALETAS = "dados/paletas/" + nomePaleta;
-    const std::string DIR_SAIDA   = "saida/" + nomeImagem;
+    const std::string DIR_PALETAS = "dados/paletas/";
+    const std::string DIR_SAIDA   = "saida/";
 
-    Paleta paleta(DIR_PALETAS);
+    Paleta paleta(DIR_PALETAS + nomePaleta);
     Terreno terreno;
     terreno.gerarTerreno(n, 0.5);
-    terreno.gerarImagem(paleta, temSombra).salvarPPM(DIR_SAIDA);
+    terreno.gerarImagem(paleta, temSombra).salvarPPM(DIR_SAIDA + nomeImagem);
 
     return 0;
 }

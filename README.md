@@ -42,18 +42,18 @@ g++ src/mapa/main.cpp src/paleta/paleta.cpp src/imagem/imagem.cpp src/terreno/te
 
 ##### Classe paleta
 ```bash
-g++ src/paleta/paleta_testes.cpp src/paleta/paleta.cpp -o /build/paleta
+g++ src/paleta/paleta_testes.cpp src/paleta/paleta.cpp -o build/paleta
 ./build/paleta
 ```
 ##### Classe Imagem
 ```bash
-g++ src/imagem/imagem_testes.cpp src/imagem/imagem.cpp -o /build/imagem
+g++ src/imagem/imagem_testes.cpp src/imagem/imagem.cpp -o build/imagem
 ./build/imagem
 ```
 
 ##### Classe Terreno
 ```bash
-g++ src/terreno/terreno_testes.cpp src/terreno/terreno.cpp -o /build/terreno
+g++ src/terreno/terreno_testes.cpp src/terreno/terreno.cpp -o build/terreno
 ./build/terreno
 ```
 
