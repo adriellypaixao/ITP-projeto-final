@@ -96,7 +96,6 @@ TEST_CASE("Testa a salvamento da imagem em formato PPM") {
             std::cout << "valor = " << valor << "\n";
             std::cout << "valores[i] = " << valores[i] << "\n\n";
         }
-
     }
     arquivo.close();
 }

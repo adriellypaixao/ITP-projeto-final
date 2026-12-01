@@ -53,7 +53,7 @@ g++ src/imagem/imagem_testes.cpp src/imagem/imagem.cpp -o build/imagem
 
 ##### Classe Terreno
 ```bash
-g++ src/terreno/terreno_testes.cpp src/terreno/terreno.cpp -o build/terreno
+g++ src/terreno/terreno_testes.cpp src/terreno/terreno.cpp src/paleta/paleta.cpp src/imagem/imagem.cpp -o build/terreno
 ./build/terreno
 ```
 
