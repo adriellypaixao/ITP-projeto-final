@@ -23,7 +23,7 @@ TEST_CASE("Gerando imagem 9x9 com paleta simplificada COM sombreamento") {
     terreno.gerarImagem(paleta, true).salvarPPM(DIR_SAIDA + "imagem9x9_sombreamento.ppm");
 }
 
-TEST_CASE("Gerando a imagem do FLuminense") {
+TEST_CASE("Gerando a imagem do Fluminense") {
     Paleta paleta(DIR_PALETAS + "cores_simplificadas.hex");
     Terreno terreno;
     CHECK(terreno.lerTerreno(DIR_MAPAS + "mapa_fluminense.txt", 6) == true);
