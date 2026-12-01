@@ -42,7 +42,8 @@ TEST_CASE("Testa salvar matriz 5x5 em arquivo") {
 
   std::ifstream arquivo(DIR_MAPAS + "terreno.txt");
 
-  int linhas, colunas, altitude;
+  int linhas, colunas;
+  float altitude;
   arquivo >> linhas >> colunas;
 
   for (int i = 0; i < linhas; i++) {
@@ -60,7 +61,8 @@ TEST_CASE("Testa ler terreno 3x3 em arquivo") {
 
   std::ifstream arquivo(DIR_MAPAS + "terreno_3_por_3.txt");
 
-  int linhas, colunas, altitude;
+  int linhas, colunas;
+  float altitude;
   arquivo >> linhas >> colunas;
 
   for (int i = 0; i < linhas; i++) {

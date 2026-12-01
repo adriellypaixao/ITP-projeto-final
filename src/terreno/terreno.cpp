@@ -9,15 +9,15 @@
 void Terreno::alocar(int n){
     this->linhas = (pow(2, n) + 1);
     this->colunas = (pow(2, n) + 1);
-    this->matriz = new int*[linhas];
+    this->matriz = new float*[linhas];
     for (int i = 0; i < linhas; i++) {
-        matriz[i] = new int[colunas];
+        matriz[i] = new float[colunas];
     }
 }
 void Terreno::inicializar() {
     for (int i = 0; i < linhas; i++) {
         for (int j = 0; j < colunas; j++) {
-            matriz[i][j] = -1;
+            matriz[i][j] = -1.0;
         }
     }
 }
@@ -40,16 +40,17 @@ float Terreno::randomizarRugosidade(float rugosidade) {
     return (std::rand() % 2001 - 1000) * rugosidade; // Gera um número entre -1000 e 1000 e multiplica pela rugosidade
 }
 
-int Terreno::retornaMediaDiamond(int i, int j, int distancia, float rugosidade) {
+float Terreno::retornaMediaDiamond(int i, int j, int distancia, float rugosidade) {
     distancia/=2;
     
-    int p1 = matriz[i-distancia][j - distancia];
-    int p2 = matriz[i+distancia][j - distancia];
-    int p3 = matriz[i-distancia][j + distancia];
-    int p4 = matriz[i+distancia][j + distancia];
+    float p1 = matriz[i-distancia][j - distancia];
+    float p2 = matriz[i+distancia][j - distancia];
+    float p3 = matriz[i-distancia][j + distancia];
+    float p4 = matriz[i+distancia][j + distancia];
     
-    int media = (p1 + p2 + p3 + p4) / 4;
+    float media = (p1 + p2 + p3 + p4) / 4;
     media+= randomizarRugosidade(rugosidade);
+    media = std::round(media * 1000.0) / 1000.0;
     return media;
 }
 
@@ -64,19 +65,20 @@ void Terreno::diamond(int distancia, float rugosidade) {
     }
 }
 
-int Terreno::retornaMediaSquare(int i, int j, int metade, float rugosidade) {
-    int p1 = ((i - metade) >= 0) ? matriz[i - metade][j] : 0; // ponto de cima 
-    int p2 = ((j - metade) >= 0) ? matriz[i][j - metade] : 0; // ponto da esquerda
-    int p3 = ((j + metade) < colunas) ? matriz[i][j + metade] : 0; // ponto da direita
-    int p4 = ((i + metade) < linhas) ? matriz[i + metade][j] : 0; // ponto de baixo 
+float Terreno::retornaMediaSquare(int i, int j, int metade, float rugosidade) {
+    float p1 = ((i - metade) >= 0) ? matriz[i - metade][j] : 0; // ponto de cima 
+    float p2 = ((j - metade) >= 0) ? matriz[i][j - metade] : 0; // ponto da esquerda
+    float p3 = ((j + metade) < colunas) ? matriz[i][j + metade] : 0; // ponto da direita
+    float p4 = ((i + metade) < linhas) ? matriz[i + metade][j] : 0; // ponto de baixo 
     
     int qtd_pontos = 4;
     
     if (i == 0 || i == (linhas - 1) || j == 0 || j == (colunas - 1) ) { //bordas: só vai ter 3 pontos pŕoximos
         qtd_pontos -= 1; 
     }
-    int media = (p1 + p2 + p3 + p4) / qtd_pontos;
+    float media = (p1 + p2 + p3 + p4) / qtd_pontos;
     media += randomizarRugosidade(rugosidade);
+    media = std::round(media * 1000.0) / 1000.0;
     return media;
 }
 
@@ -99,8 +101,8 @@ void Terreno::square(int distancia, float rugosidade) {
     }
 }
 
-int Terreno::maximoValor() const {
-    int max = matriz[0][0];
+float Terreno::maximoValor() const {
+    float max = matriz[0][0];
     for (int i = 0; i < linhas; i++) {
         for (int j = 0; j < colunas; j++) {
             if (matriz[i][j] > max) {
@@ -111,8 +113,8 @@ int Terreno::maximoValor() const {
     return max;
 }
 
-int Terreno::minimoValor() const {
-    int min = matriz[0][0];
+float Terreno::minimoValor() const {
+    float min = matriz[0][0];
     for (int i = 0; i < linhas; i++) {
         for (int j = 0; j < colunas; j++) {
             if (matriz[i][j] < min) {
@@ -126,13 +128,13 @@ int Terreno::minimoValor() const {
 void Terreno::sombrear(Imagem& imagem) const {
     for (int i=1; i<linhas; i++) {
         for (int j=1; j<colunas; j++) {
-            int altitudeAtual = matriz[i][j];
-            int altitudeVizinho = matriz[i-1][j-1];
-            int diferenca = altitudeVizinho - altitudeAtual;
+            float altitudeAtual = matriz[i][j];
+            float altitudeVizinho = matriz[i-1][j-1];
+            float diferenca = altitudeVizinho - altitudeAtual;
             
             if (diferenca>0) {
                 Pixel pixel = imagem.obterPixel(i, j);
-                float fator = 0.8;
+                float fator = 0.7;
                 pixel.r *= fator;
                 pixel.g *= fator;
                 pixel.b *= fator;
@@ -158,7 +160,7 @@ Terreno::~Terreno() {
 }
 
 
-int Terreno::obterAltitude(int linha, int coluna) const {
+float Terreno::obterAltitude(int linha, int coluna) const {
     return matriz[linha][coluna];
 }
 
@@ -170,7 +172,7 @@ int Terreno::obterQtdLinhas() const {
     return linhas;
 }
 
-void Terreno::definirAltitude(int linha, int coluna, int altitude) {
+void Terreno::definirAltitude(int linha, int coluna, float altitude) {
     matriz[linha][coluna] = altitude;
 }
 
@@ -186,11 +188,11 @@ bool Terreno::gerarTerreno(int n, float rugosidade) {
         inicializar();
     }
 
-    if (matriz[0][0] == -1 || matriz[0][colunas-1] == -1 || matriz[linhas-1][0] == -1 || matriz[linhas-1][colunas-1] == -1) {
+    if (matriz[0][0] == -1.0 || matriz[0][colunas-1] == -1.0 || matriz[linhas-1][0] == -1.0 || matriz[linhas-1][colunas-1] == -1.0) {
         randomizarCantos();
     }
 
-    for (int distancia = pow(2, n); distancia > 1; distancia /= 2, rugosidade*=0.5) {
+    for (int distancia = dimensao-1; distancia > 1; distancia /= 2, rugosidade*=0.5) {
         diamond(distancia, rugosidade);
         square(distancia, rugosidade);
     }
@@ -219,7 +221,8 @@ bool Terreno::lerTerreno(const std::string& nomeArquivo, int n) {
 
     if (!arquivo.is_open() || arquivo.fail()) return false;
 
-    int linhas, colunas, altitude;
+    int linhas, colunas;
+    float altitude;
     arquivo >> linhas >> colunas;
 
     liberar();
@@ -238,15 +241,15 @@ bool Terreno::lerTerreno(const std::string& nomeArquivo, int n) {
 Imagem Terreno::gerarImagem(const Paleta& paleta, bool sombra) const {
     Imagem imagem(colunas, linhas);
 
-    int max = maximoValor();
-    int min = minimoValor();
+    float max = maximoValor();
+    float min = minimoValor();
     int quantidade = paleta.obterQuantidade();
-    int range = (float)((max - min) / quantidade);
+    float range = (float)((max - min) / quantidade);
     if(range == 0) range = 1.0;
 
     for (int i = 0; i < linhas; i++) {
         for (int j = 0; j < colunas; j++) {
-            int altitude = matriz[i][j];
+            float altitude = matriz[i][j];
             int indexCor = (int)((altitude - min) / range);
 
             if (indexCor >= quantidade) {

@@ -35,7 +35,7 @@ int main() {
 
     Paleta paleta(DIR_PALETAS + nomePaleta);
     Terreno terreno;
-    terreno.gerarTerreno(n, 0.5);
+    terreno.gerarTerreno(n, 0.4);
     terreno.gerarImagem(paleta, temSombra).salvarPPM(DIR_SAIDA + nomeImagem);
 
     return 0;
